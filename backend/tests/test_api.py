@@ -309,3 +309,8 @@ class TestDatasetWorkflow:
         body = resp.json()
         assert body["pairs_found"] >= 1
         assert body["marked_duplicate"] >= 1
+        # Verify each pair has a valid pHash distance (0-64)
+        for pair in body["pairs"][:10]:  # check first 10 pairs
+            assert "distance" in pair, "Pair missing distance field"
+            assert isinstance(pair["distance"], int), "Distance should be int"
+            assert 0 <= pair["distance"] <= 64, f"Distance out of range: {pair['distance']}"
