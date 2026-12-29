@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "duplicate-pairs-distance",
+  "current_feature": "continue-implementation",
   "features": [
     {
       "id": "duplicate-pairs-review",

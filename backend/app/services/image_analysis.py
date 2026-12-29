@@ -231,9 +231,20 @@ def find_duplicates(
     """
     Find near-duplicate pairs by perceptual hash Hamming distance.
 
-    Returns list of (image_id_a, image_id_b, distance) tuples whose phash distance <= threshold.
-    Runs in O(n²) – suitable for datasets up to ~10k images.
+    Args:
+        phashes: List of (image_id, phash_hex) tuples.
+        threshold: Maximum Hamming distance for considering a pair as duplicate (0-64).
+            Lower values = stricter matching. Default 8.
+
+    Returns:
+        List of (image_id_a, image_id_b, distance) tuples for pairs whose
+        phash Hamming distance is <= threshold. Pairs are ordered
+        (canonical_id, duplicate_id, distance). Returns empty list if
+        no duplicates found or phashes is empty.
     """
+    if not phashes:
+        return []
+
     duplicates: list[tuple[str, str, int]] = []
     for i, (id_a, hash_a) in enumerate(phashes):
         for id_b, hash_b in phashes[i + 1:]:

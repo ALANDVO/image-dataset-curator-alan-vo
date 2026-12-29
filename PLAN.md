@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-duplicate-pairs-distance
+continue-implementation
 
 ## Roadmap
 
